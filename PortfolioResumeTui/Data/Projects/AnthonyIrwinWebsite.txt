@@ -1,0 +1,5 @@
+This is my website that is statically generated using the Hugo Static Website Generator. 
+
+I migrated from Wordpress due to the number of attacks I was getting reported via the Wordfence Security plugin. 
+
+As my site is mainly static once released having a static website suites my needs fine and runs faster without the security issues faced by using Wordpress.

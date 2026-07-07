@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:PortfolioResumeTui.ViewModels"
+             x:DataType="vm:AboutViewModel"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="PortfolioResumeTui.Views.AboutView">
+    <StackPanel>
+        <TextBlock TextAlignment="Center" FontWeight="Bold" Text="{Binding AboutTitle}"/>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock FontWeight="Bold" Text="Location: " />
+            <TextBlock Text="{Binding Location}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock FontWeight="Bold" Text="Website: " />
+            <TextBlock TextDecorations="Underline" Text="{Binding Website}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock FontWeight="Bold" Text="Git Repos: " />
+            <TextBlock TextDecorations="Underline" Text="{Binding GitRepo}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding ShowEmail}">
+            <TextBlock FontWeight="Bold" Text="Email: " />
+            <TextBlock TextDecorations="Underline" Text="{Binding Email}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding ShowPhone}">
+            <TextBlock FontWeight="Bold" Text="Phone: " />
+            <TextBlock Text="{Binding Phone}" />
+        </StackPanel>
+        <TabControl ItemsSource="{Binding Tabs}">
+            <TabControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+            <TabControl.ContentTemplate>
+                <DataTemplate>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock Text="{Binding Content}" TextWrapping="Wrap" xml:space="preserve" />
+                    </ScrollViewer>
+                </DataTemplate>
+            </TabControl.ContentTemplate>
+        </TabControl>
+    </StackPanel>
+</UserControl>

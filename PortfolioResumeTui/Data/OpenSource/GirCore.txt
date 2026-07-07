@@ -1,0 +1,1 @@
+I contributed the getting started documentation, as there was no documentation available when I first looked into using Gir.Core for building a C# Gtk4 application. I had to study documentation from other programming languages and work through experimentation to make it function with Gir.Core.

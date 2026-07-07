@@ -1,0 +1,30 @@
+[
+  {
+    "Employer": "Boldli",
+    "Role": "Support Worker",
+    "StartDate": "May 2022",
+    "EndDate": "Current",
+    "DescriptionFilename": "Employment/Boldli.txt"
+  },
+  {
+    "Employer": "Various Roles",
+    "Role": "Removed for brevity and because not relevant to role.",
+    "StartDate": "August 2007",
+    "EndDate": "May 2022",
+    "DescriptionFilename": "Employment/Various.txt"
+  },
+  {
+    "Employer": "Server101",
+    "Role": "Linux Systems and Network Administrator",
+    "StartDate": "April 2006",
+    "EndDate": "August 2007",
+    "DescriptionFilename": "Employment/Server101.txt"
+  },
+  {
+    "Employer": "Octal8 / Toolbox Software / ByTech Computer Systems",
+    "Role": "Linux Systems Administrator and Software Developer (Internal Business Apps)",
+    "StartDate": "January 2000",
+    "EndDate": "April 2006",
+    "DescriptionFilename": "Employment/Octal8.txt"
+  }
+]

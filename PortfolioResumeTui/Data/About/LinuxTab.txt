@@ -1,0 +1,13 @@
+I started using Linux in 1998 and have been using it as my primary desktop operating system and server platform ever since. My day to day desktop environment is ArchLinux with Hyprland for desktop usage.
+
+When I started my IT career in 2000, Linux was the backbone of the services I provided: file servers (Samba), print servers (CUPS), fax servers (Hylafax), email servers (Postfix), web servers (Apache), and DNS (BIND). Before business-grade printers included built-in print and fax servers, Linux turned old desktop computers into reliable network appliances for small businesses.
+
+Over the past 10+ years I have managed Red Hat and Ubuntu virtual private servers via SSH, handling everything from website hosting and email to DNS and custom web applications.
+
+Technologies I have worked with include:
+- Linux System Administration (Red Hat, Ubuntu)
+- Web Servers: Apache, Nginx
+- SSL/TLS: Lets Encrypt for auto generated certificates
+- Email: Postfix, Dovecot, SpamAssasin
+- DNS: BIND
+- Database: MySQL/MariaDB, PostgreSQL, MongoDB, SQLite

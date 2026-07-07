@@ -1,0 +1,3 @@
+This is a collection of C and C++ CMake Project Template files that can be used as a starting point for C++ projects using a several different technologies.
+
+They also export compile commands used by many C and C++ LSPs for code completion.

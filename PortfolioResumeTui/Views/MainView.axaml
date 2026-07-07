@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:console="https://github.com/consolonia"
+        x:Class="PortfolioResumeTui.MainView"
+        xmlns:vm="clr-namespace:PortfolioResumeTui.ViewModels"
+        xmlns:view="clr-namespace:PortfolioResumeTui.Views"
+        x:DataType="vm:MainViewModel"
+        RequestedThemeVariant="Dark"
+        Title="{Binding AppTitle}">
+    
+    <!-- Makes the designer use the MainViewModel as the data context. 
+         The app is defined in App.axaml.cs file in code. -->
+    <Design.DataContext><vm:MainViewModel></vm:MainViewModel></Design.DataContext>
+    
+    <DockPanel LastChildFill="True">
+        <Menu DockPanel.Dock="Top"
+              x:Name="Menu"
+              IsTabStop="False">
+            <MenuItem Header="_File" Focusable="False">
+                <MenuItem Header="Quit" Click="OnExit" />
+            </MenuItem>
+            <MenuItem Header="_Theme" Focusable="False">
+                <MenuItem x:Name="DarkMenuItem" IsChecked="True"
+                          Header="Dark Theme"
+                          Tag="Dark"
+                          Click="OnThemeVariantDarkMenuClick" />
+                <MenuItem x:Name="LightMenuItem" IsChecked="False"
+                          Header="Light Theme"
+                          Tag="Light"
+                          Click="OnThemeVariantLightMenuClick" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Top Title Border -->
+        <Border DockPanel.Dock="Top"
+                BorderThickness="1"
+                Padding="1">
+            <Border.BorderBrush>
+                <console:LineBrush LineStyle="DoubleLine" Brush="Gray" />
+            </Border.BorderBrush>
+            <TextBlock TextAlignment="Center"
+                       FontWeight="Bold"
+                       Text="{Binding AppTitle}" />
+        </Border>
+        
+        <!-- Main Two-Column Grid -->
+        <Grid ColumnDefinitions="Auto,*">
+            <!-- Left Menu -->
+            <Border BorderBrush="Gray" BorderThickness="1">
+                <ListBox x:Name="MenuOptions"
+                         BorderThickness="0"
+                         VerticalAlignment="Stretch"
+                         BorderBrush="Gray"
+                         AutoScrollToSelectedItem="True"
+                         SelectionMode="Single, AlwaysSelected"
+                         ItemsSource="{Binding MenuOptions}"
+                         SelectedItem="{Binding SelectedMenuItem}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+            </Border>
+
+            <!-- Right Content Area -->
+            <Border Grid.Column="1"
+                    BorderBrush="Gray"
+                    BorderThickness="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="True">
+                    <ContentControl x:Name="PageName" Content="{Binding CurrentPage}"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,28 @@
+I was responsible for remotely maintaining and expanding the infrastructure of the web hosting company in Australia and the USA.
+
+Investigating and resolving potential problems that are flagged up by monitoring systems like Nagios.
+
+Applying updates and security patches, and doing system upgrades.
+
+Disabling malicious scripts on client accounts that have been compromised. Accounts were usually compromised by script kiddies using software that takes advantage of known security holes in popular web software that has not been updated by the client.
+
+I was also responsible for setting up customised dedicated servers for clients and dealing with the clients directly as they needed modifications or additional software added to their servers.
+
+I have worked with a number of different technologies while working with Server101, as different clients had different requirements. Some of these technologies are listed below.
+
+Please Note: My experience with CISCO, SSL Accelerators and Load Balancers is limited to making modifications to existing configurations.
+
+- CISCO Pix Firewalls.
+- SonicWall Load Balancers.
+- CISCO/SonicWall SSL Accelerators
+- Network Services Monitoring System.
+- Apache Web Servers.
+- IPTables Firewall.
+- FTP Servers.
+- NFS Servers.
+- Hardware and software RAID controllers.
+- Network Data Storage Units.
+- Setting up a variety of credit card merchant processing systems.
+- Setting up SSL Certificates for secure E-Commerce and encrypted data transfers.
+- Locking down systems to restrict user access rights.
+- Locking down systems to allow clients to remotely dminister certain aspects of their systems.

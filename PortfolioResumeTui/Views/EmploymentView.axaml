@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:PortfolioResumeTui.ViewModels"
+             x:DataType="vm:EmploymentViewModel"
+             x:Class="PortfolioResumeTui.Views.EmploymentView"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450">
+    <StackPanel>
+        <TextBlock TextAlignment="Center" FontWeight="Bold" Text="{Binding EmploymentTitle}" />
+        <ItemsControl ItemsSource="{Binding EmploymentEntries}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Padding="0">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Employer}" FontWeight="Bold" />
+                            <TextBlock FontStyle="Italic" Text="{Binding Role}" />
+                            <StackPanel Orientation="Horizontal" Spacing="1">
+                                <TextBlock Text="{Binding StartDate}" />
+                                <TextBlock Text="—" />
+                                <TextBlock Text="{Binding EndDate}" />
+                            </StackPanel>
+                            <TextBlock Text=" "/>
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" xml:space="preserve"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

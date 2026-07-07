@@ -1,0 +1,11 @@
+{
+  "FirstName": "Anthony",
+  "FullName": "Anthony Irwin",
+  "Location": "Brisbane, Australia",
+  "Email": "anthony@anthonyirwin.com",
+  "Phone": "",
+  "Website": "https://anthonyirwin.com",
+  "GitRepository": "https://github.com/anthonyirwin82",
+  "ShowEmail": true,
+  "ShowPhone": false
+}

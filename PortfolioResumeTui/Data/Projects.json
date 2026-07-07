@@ -1,0 +1,37 @@
+[
+  {
+    "Name": "TUI Portfolio Resume App",
+    "Website": "",
+    "GitRepo": "https://github.com/anthonyirwin82/tui-portfolio-resume",
+    "TechUsed": ["C#", ".NET", "XAML", "Avalonia UI",  "Consolonia"],
+    "DescriptionFilename": "Projects/TuiPortfolioResume.txt"
+  },
+  {
+    "Name": "Desktop Shortcut Editor",
+    "Website": "https://desktopshortcuteditor.anthonyirwin.com",
+    "GitRepo": "https://github.com/anthonyirwin82/desktopshortcuteditor",
+    "TechUsed": ["Pascal", "LCL", "Lazarus IDE"],
+    "DescriptionFilename": "Projects/DesktopShortcutEditor.txt"
+  },
+  {
+    "Name": "Linux Godot Automatically Build and Deploy to itch.io",
+    "Website": "",
+    "GitRepo": "https://github.com/anthonyirwin82/linux-godot-build-and-deploy-to-itch",
+    "TechUsed": ["Bash Shell Script", "Godot", "Itch.io Butler Deploy Utility"],
+    "DescriptionFilename": "Projects/GodotBuildDeployScript.txt"
+  },
+  {
+    "Name": "C++ CMake Project Templates",
+    "Website": "",
+    "GitRepo": "https://github.com/anthonyirwin82/cpp_cmake_project_templates",
+    "TechUsed": ["CMake", "C++", "C"],
+    "DescriptionFilename": "Projects/CMake.txt"
+  },
+  {
+    "Name": "Anthony Irwin's Website",
+    "Website": "https://anthonyirwin.com",
+    "GitRepo": "https://github.com/anthonyirwin82/anthonyirwin.com",
+    "TechUsed": ["Hugo", "Bootstrap 5", "HTML", "CSS", "Javascript"],
+    "DescriptionFilename": "Projects/AnthonyIrwinWebsite.txt"
+  }
+]

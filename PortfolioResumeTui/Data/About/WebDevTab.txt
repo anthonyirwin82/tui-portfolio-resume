@@ -1,0 +1,9 @@
+I started building and hosting websites in the late 1990s, before most people owned a computer or had an Internet connection. CSS was not yet commonly used, Perl CGI scripts were the primary method for handling contact forms, and PHP was not supported on all hosting platforms.
+
+Over the years I have hosted websites using a variety of control panels in shared hosting environments — long before virtual private servers were commonplace. For well over a decade I have managed Red Hat and Ubuntu VPS machines from the command line, handling web servers, DNS, email, and custom web applications.
+
+I am experienced with both Apache and Nginx, and have built numerous PHP and MySQL web applications — most notably while working at Octal8 I developed a full business management system covering contact and sales management, invoicing, dispatch, and support tracking.
+
+I stay current with modern technologies including REST APIs, web frameworks, and contemporary development practices. I have updated my knowledge through studying the Diploma of Information Technology (Advanced Programming) at TAFE SA with only 2 subjects remaining, as well as through online learning platforms, technical books, and personal projects.
+
+More recently, I migrated my personal website from Wordpress to the Hugo static site generator, which I deploy using GitHub Actions and rsync. I have written blog posts covering Hugo setup, syntax highlighting, search functionality, and automated deployment workflows.

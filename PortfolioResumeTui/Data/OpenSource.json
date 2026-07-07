@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "Gir.Core - For Using GTK4 and it's ecosystem with C# and .Net Applications",
+    "Website": "https://gircore.github.io/",
+    "GitRepo": "https://github.com/gircore/gir.core",
+    "TechUsed": ["C#", "Gtk4", "Gir.Core", "DocFX", "Markdown"],
+    "DescriptionFilename": "OpenSource/GirCore.txt"
+  },
+  {
+    "Name": "Popochiu - Godot Point and Click Adventure Game Engine Plugin",
+    "Website": "https://carenalgas.github.io/popochiu/",
+    "GitRepo": "https://github.com/carenalgas/popochiu",
+    "TechUsed": ["Godot", "GDscript", "MkDocs", "Markdown", "Docker"],
+    "DescriptionFilename": "OpenSource/Popochiu.txt"
+  }
+]

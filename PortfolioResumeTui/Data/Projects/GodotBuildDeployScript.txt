@@ -1,0 +1,3 @@
+This is a script I wrote to make it ridiculously easy to automatically build for all release platforms using godot --headless and automatically deploy them to itch.io using the itch.io butler utility.
+
+This is useful for deploying initial releases and updating releases for games you have on itch.io.

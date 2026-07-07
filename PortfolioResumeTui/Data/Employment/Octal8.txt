@@ -1,0 +1,11 @@
+I worked for this company for a number of years and was asked to move from Bundaberg to Brisbane when they moved their office, and I accepted their offer.
+
+I have done a number of things for this company. 
+
+Below is a list of responsibilities I have taken on:
+
+- System Administration of their GNU/Linux Servers. Including Email Server (Postfix), Web Servers (Apache), DNS (BIND), File Server (Samba), Fax Servers (Hylafax), Print Server (CUPS) and a number of other common system administration tasks.
+- Administration of several mission critical RDBMS MySQL Databases.
+- Written in house software using the LAMP stack, mainly in PHP and MySQL. Most notably, I wrote their business management system, which did everything from contact and sales management down to invoicing, dispatch and support tracking, providing all staff a record of what was being done with each client.
+- Demoed Software I have written and trained internal staff in how to use the software.
+- Interviewed internal staff to determine what functionality they required in the software to do their job more productively, and then implemented the functionality.

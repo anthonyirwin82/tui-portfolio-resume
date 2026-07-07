@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:PortfolioResumeTui.ViewModels"
+             x:DataType="vm:ProjectsViewModel"
+             x:Class="PortfolioResumeTui.Views.ProjectsView"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450">
+    <StackPanel>
+        <TextBlock TextAlignment="Center" FontWeight="Bold" Text="{Binding ProjectsTitle}" />
+        <ItemsControl ItemsSource="{Binding ProjectEntries}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Padding="0">
+                        <StackPanel Spacing="0">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                            <TextBlock Text=" " />
+                            <StackPanel Orientation="Horizontal" IsVisible="{Binding HasWebsite}">
+                                <TextBlock FontWeight="Bold" Text="Website: "></TextBlock>
+                                <TextBlock Text="{Binding Website}" TextDecorations="Underline" />    
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" IsVisible="{Binding HasGitRepo}">
+                                <TextBlock FontWeight="Bold" Text="Git Repo: "></TextBlock>
+                                <TextBlock Text="{Binding GitRepo}" TextDecorations="Underline" /> 
+                            </StackPanel>
+                            <TextBlock Text="Tech Used: " FontWeight="Bold" />
+                            <StackPanel Orientation="Horizontal" Spacing="0">
+                                <ItemsControl ItemsSource="{Binding TechUsed}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="Gray" BorderThickness="1" Padding="0">
+                                                <TextBlock Text="{Binding}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                            <TextBlock Text="Project Description: " FontWeight="Bold" />
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" xml:space="preserve"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

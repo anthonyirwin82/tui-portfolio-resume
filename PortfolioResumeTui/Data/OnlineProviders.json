@@ -1,0 +1,27 @@
+[
+  {
+    "Name": "Pluralsight",
+    "Profile": "https://app.pluralsight.com/profile/anthonyirwin82",
+    "Description": "Offers an extensive library of courses covering programming, networking, system administration, and cloud technologies, making it a versatile resource for full-stack and infrastructure skills."
+  },
+  {
+    "Name": "Laracasts",
+    "Profile": "https://laracasts.com/@anthonyirwin82",
+    "Description": "With a lifetime membership granting full access, this platform provides in-depth training on Laravel and the surrounding PHP ecosystem, including SQL, HTML, CSS, JavaScript, React, and Vue."
+  },
+  {
+    "Name": "Team Tree House",
+    "Profile": "https://teamtreehouse.com/profiles/anthonyirwin82",
+    "Description": "Through lifetime Humble Bundle purchases, I have access to both frontend and backend tracks — covering HTML, CSS, JavaScript, and React on the front end, and JavaScript, Node.js, Express, and SQL databases on the back end."
+  },
+  {
+    "Name": "Boot.dev - Backend Developer Training",
+    "Profile": "https://www.boot.dev/u/anthonyirwin82",
+    "Description": "Provides a structured, curriculum in Python, Go, computer science fundamentals, Docker, AWS, and other backend-focused technologies. You have hands on coding practice and projects to complete as part of the training."
+  },
+  {
+    "Name": "Game Dev TV",
+    "Profile": "https://gamedev.tv",
+    "Description": "A lifetime membership gives me access to all courses covering C#, C++, and GDScript for game development, as well as creative disciplines such as 3D modelling, level design, and game design more broadly."
+  }
+]
