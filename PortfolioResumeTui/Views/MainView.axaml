@@ -42,6 +42,15 @@
                        FontWeight="Bold"
                        Text="{Binding AppTitle}" />
         </Border>
+
+        <!-- Status / feedback line (shown when a link is activated) -->
+        <Border DockPanel.Dock="Bottom"
+                x:Name="StatusBar"
+                BorderThickness="1"
+                Padding="1"
+                IsVisible="False">
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+        </Border>
         
         <!-- Main Two-Column Grid -->
         <Grid ColumnDefinitions="Auto,*">

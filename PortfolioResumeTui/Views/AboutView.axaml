@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:PortfolioResumeTui.ViewModels"
              xmlns:entity="clr-namespace:PortfolioResumeTui.Entity"
+             xmlns:local="clr-namespace:PortfolioResumeTui"
              x:DataType="vm:AboutViewModel"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PortfolioResumeTui.Views.AboutView">
@@ -15,11 +16,11 @@
         </StackPanel>
         <StackPanel Orientation="Horizontal">
             <TextBlock FontWeight="Bold" Text="Website: " />
-            <TextBlock TextDecorations="Underline" Text="{Binding Website}" />
+            <TextBlock TextDecorations="Underline" Text="{Binding Website}" local:LinkBehavior.Url="{Binding Website}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
             <TextBlock FontWeight="Bold" Text="Git Repos: " />
-            <TextBlock TextDecorations="Underline" Text="{Binding GitRepo}" />
+            <TextBlock TextDecorations="Underline" Text="{Binding GitRepo}" local:LinkBehavior.Url="{Binding GitRepo}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" IsVisible="{Binding ShowEmail}">
             <TextBlock FontWeight="Bold" Text="Email: " />

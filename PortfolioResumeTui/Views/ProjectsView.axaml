@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:PortfolioResumeTui.ViewModels"
+             xmlns:local="clr-namespace:PortfolioResumeTui"
              x:DataType="vm:ProjectsViewModel"
              x:Class="PortfolioResumeTui.Views.ProjectsView"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450">
@@ -17,11 +18,11 @@
                             <TextBlock Text=" " />
                             <StackPanel Orientation="Horizontal" IsVisible="{Binding HasWebsite}">
                                 <TextBlock FontWeight="Bold" Text="Website: "></TextBlock>
-                                <TextBlock Text="{Binding Website}" TextDecorations="Underline" />    
+                                <TextBlock Text="{Binding Website}" TextDecorations="Underline" local:LinkBehavior.Url="{Binding Website}" />    
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" IsVisible="{Binding HasGitRepo}">
                                 <TextBlock FontWeight="Bold" Text="Git Repo: "></TextBlock>
-                                <TextBlock Text="{Binding GitRepo}" TextDecorations="Underline" /> 
+                                <TextBlock Text="{Binding GitRepo}" TextDecorations="Underline" local:LinkBehavior.Url="{Binding GitRepo}" /> 
                             </StackPanel>
                             <TextBlock Text="Tech Used: " FontWeight="Bold" />
                             <StackPanel Orientation="Horizontal" Spacing="0">

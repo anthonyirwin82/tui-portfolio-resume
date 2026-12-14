@@ -15,6 +15,12 @@ namespace PortfolioResumeTui
         public MainView()
         {
             InitializeComponent();
+
+            UrlLauncher.StatusChanged += message =>
+            {
+                StatusText.Text = message;
+                StatusBar.IsVisible = true;
+            };
         }
 
         private void OnExit(object sender, RoutedEventArgs e)
