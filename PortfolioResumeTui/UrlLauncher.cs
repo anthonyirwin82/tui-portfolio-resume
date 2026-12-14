@@ -13,8 +13,8 @@ namespace PortfolioResumeTui;
 ///  * Local desktop session - launch the native browser via the OS opener
 ///    (xdg-open / open / explorer / wslview) so a real browser window opens.
 ///
-///  * SSH session - there is normally no browser on the machine running the app
-///    (the remote server), so launching the OS opener would do nothing useful.
+///  * Remote / headless session (SSH) - there is no browser on the machine
+///    running the app, so launching the OS opener would do nothing useful.
 ///    Instead we set the clipboard of the *local* terminal using an OSC 52
 ///    escape sequence. OSC 52 travels over the SSH stream and is honoured by
 ///    modern terminals (Windows Terminal, iTerm2, kitty, WezTerm, GNOME
@@ -22,17 +22,26 @@ namespace PortfolioResumeTui;
 ///    ready to paste into a browser.
 ///
 /// A short, human readable status message is raised via <see cref="StatusChanged"/>.
-/// Note: escape sequences are only ever written to the terminal on SSH sessions.
-/// On a local desktop they would corrupt Consolonia's rendering, so the local
-/// path relies on the native opener (or, failing that, the local clipboard).
+/// Note: escape sequences are only ever written to the terminal on remote
+/// sessions. On a local desktop they would corrupt Consolonia's rendering, so
+/// the local path relies on the native opener (or, failing that, the clipboard).
 /// </summary>
 public static class UrlLauncher
 {
     /// <summary>Raised whenever a URL is activated so the UI can show feedback.</summary>
     public static event Action<string>? StatusChanged;
 
-    /// <summary>True when the process appears to be running over an SSH session.</summary>
-    public static bool IsSshSession =>
+    /// <summary>
+    /// True when the process appears to be running over an SSH session.
+    /// </summary>
+    /// <remarks>
+    /// Checking SSH_CONNECTION / SSH_CLIENT / SSH_TTY alone is not enough: some
+    /// SSH front-ends (for example charmbracelet/wish based servers such as
+    /// https://github.com/anthonyirwin82/sshapp) launch the child process with
+    /// the server's own environment and never set these variables. See
+    /// <see cref="IsRemoteSession"/> for the practical detection used here.
+    /// </remarks>
+    public static bool HasSshEnvironment =>
         !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SSH_CONNECTION")) ||
         !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SSH_CLIENT")) ||
         !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SSH_TTY"));
@@ -42,6 +51,52 @@ public static class UrlLauncher
         !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WSL_DISTRO_NAME")) ||
         (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) &&
          Environment.GetEnvironmentVariable("WSL_INTEROP") is not null);
+
+    /// <summary>
+    /// True when we are (very likely) not sitting at a local desktop that can
+    /// open a browser window - i.e. a remote SSH session or a headless server.
+    /// </summary>
+    /// <remarks>
+    /// Detection, in order:
+    ///  1. An explicit override via the environment variable
+    ///     <c>PORTFOLIO_FORCE_CLIPBOARD=1</c> forces the clipboard path and
+    ///     <c>=0</c> forces the local-opener path. This is the escape hatch for
+    ///     unusual setups.
+    ///  2. Standard SSH markers (real sshd sessions).
+    ///  3. On Linux/macOS without WSL, no graphical display
+    ///     (<c>DISPLAY</c> and <c>WAYLAND_DISPLAY</c> both unset) means there is
+    ///     nothing to open a browser on. This is what catches sshapp-style
+    ///     servers where the SSH_* variables are not propagated.
+    /// </remarks>
+    public static bool IsRemoteSession
+    {
+        get
+        {
+            var force = Environment.GetEnvironmentVariable("PORTFOLIO_FORCE_CLIPBOARD");
+            if (force == "1")
+                return true;
+            if (force == "0")
+                return false;
+
+            if (HasSshEnvironment)
+                return true;
+
+            // Headless server: no way to open a graphical browser locally.
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ||
+                RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+            {
+                if (IsWsl)
+                    return false;
+
+                var display = Environment.GetEnvironmentVariable("DISPLAY");
+                var wayland = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY");
+                if (string.IsNullOrEmpty(display) && string.IsNullOrEmpty(wayland))
+                    return true;
+            }
+
+            return false;
+        }
+    }
 
     /// <summary>
     /// Open the supplied URL.
@@ -54,8 +109,10 @@ public static class UrlLauncher
 
         url = url.Trim();
 
+        var remote = IsRemoteSession;
+
         var openedLocally = false;
-        if (!IsSshSession)
+        if (!remote)
             openedLocally = TryOpenNative(url);
 
         if (openedLocally)
@@ -64,15 +121,16 @@ public static class UrlLauncher
             return $"Opened {url} in your browser.";
         }
 
-        // We did not open a browser window (SSH session, or no opener available).
+        // We did not open a browser window (remote/headless session, or no opener
+        // available).
         string message;
-        if (IsSshSession)
+        if (remote)
         {
             // No browser on the remote host: push the URL to the *client* terminal
             // clipboard via OSC 52. This travels over the SSH stream and lands on
-            // the user's local clipboard. Only ever emitted for SSH sessions, since
-            // writing escape sequences to /dev/tty while Consolonia is drawing on a
-            // local desktop corrupts the screen.
+            // the user's local clipboard. Only ever emitted for remote sessions,
+            // since writing escape sequences to /dev/tty while Consolonia is drawing
+            // on a local desktop corrupts the screen.
             TryCopyToTerminalClipboard(url);
             message = $"Copied {url} to your clipboard - paste it into a browser.";
         }
