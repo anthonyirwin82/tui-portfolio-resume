@@ -1,7 +1,7 @@
-I contributed heavily to the version 2 Beta 3 and 2.0 releases. I contibuted both code to the engine and to the documentation of the project. 
+I contributed heavily to the version 2 Beta 3 and 2.0 releases. I contributed both code to the engine and to the documentation of the project.
 
-My contributions to the game engine is listed in the release notes. 
+My contributions to the game engine are listed in the release notes.
 
-I added a number of needed features that I wanted on a little game I was making and I also did the bulk of the migration tool to migrate projects to the 2.0 release.
+I added many needed features that I wanted on a little game I was making, and I also did the bulk of the migration tool to migrate projects to the 2.0 release.
 
-Despite not contributing to this project in over 12 months I am listed as the third largest contributer behind the project founder and his co-maintainer.
+Despite not contributing to this project in over 12 months, I am listed as the third largest contributor behind the project founder and his co-maintainer.

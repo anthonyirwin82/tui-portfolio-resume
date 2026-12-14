@@ -1,5 +1,19 @@
 [
   {
+    "Name": "X-Wing Alliance Installer Manager",
+    "Website": "",
+    "GitRepo": "https://github.com/anthonyirwin82/XwaInstallerManager",
+    "TechUsed": ["C#", ".NET", "XAML", "Avalonia UI", "xUnit"],
+    "DescriptionFilename": "Projects/XwaInstallerManager.txt"
+  },
+  {
+    "Name": "xwa-pilot",
+    "Website": "",
+    "GitRepo": "https://github.com/anthonyirwin82/xwa-pilot",
+    "TechUsed": ["Go", "Bubble Tea", "Lip Gloss"],
+    "DescriptionFilename": "Projects/XwaPilot.txt"
+  },
+  {
     "Name": "TUI Portfolio Resume App",
     "Website": "",
     "GitRepo": "https://github.com/anthonyirwin82/tui-portfolio-resume",
