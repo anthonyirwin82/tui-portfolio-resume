@@ -12,8 +12,8 @@
 
     <ItemGroup>
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-        <PackageReference Include="Consolonia" Version="11.3.12.6" />
-        <PackageReference Include="Consolonia.Controls" Version="11.3.12.6" />
+        <PackageReference Include="Consolonia" Version="12.1.4.21" />
+        <PackageReference Include="Consolonia.Controls" Version="12.1.4.21" />
         <PackageReference Include="TextCopy" Version="6.2.1" />
     </ItemGroup>
 
